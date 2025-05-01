@@ -125,6 +125,7 @@ class Vehicle(Agent):
                 if np.random.random() < self.lane_change_threshold:
                     # Check if we can change lanes (simplified)
                     self.lane = 1 - self.lane  # Switch lanes
+                    # XXX: need to confirm if no vehicle in the 
             else:
                 # Speed up if possible
                 self.speed = min(self.max_speed, self.speed + self.acceleration)
@@ -174,9 +175,11 @@ class OvalRoadModel(Model):
         # Create vehicles
         for i in range(self.num_vehicles):
             # Random position on the oval (angle in radians)
+            # XXX: lol they shouldnt all start at the same point
             position = np.random.uniform(0, 2 * math.pi)
             
             # Random direction (1 for clockwise, -1 for counterclockwise)
+            # XXX: lol they should all be driving in the same direction
             direction = np.random.choice([1, -1])
             
             # Random speed
@@ -204,7 +207,8 @@ class OvalRoadModel(Model):
             },
             agent_reporters={
                 "position": "position",
-                "speed": "speed"
+                "speed": "speed",
+                "lane": "lane"
             }
         )
         
@@ -277,7 +281,8 @@ if __name__ == "__main__":
             make_space_component(agent_portrayal),
             make_plot_component("Average Speed")
         ], 
-        "Oval Road Traffic Simulation",
-        model_params
+        name="Oval Road Traffic Simulation",
+        model_params=model_params
     )
+    print("DONE")
     page
